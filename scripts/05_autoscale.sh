@@ -10,11 +10,11 @@ case "${1:-setup}" in
     aws application-autoscaling put-scaling-policy --policy-name cpu50 --service-namespace ecs \
       --resource-id "$RES" --scalable-dimension ecs:service:DesiredCount \
       --policy-type TargetTrackingScaling \
-      --target-tracking-scaling-policy-configuration "file://$ROOT_DIR/infra/scaling.json" ;;
+      --target-tracking-scaling-policy-configuration "file://$(winpath "$ROOT_DIR/infra/scaling.json")" ;;
   load)
     echo "Sending load to http://$ALB_DNS/cpu for a few minutes (Ctrl+C to stop)..."
     for round in 1 2 3 4 5 6; do
-      seq 1 200 | xargs -P 25 -I{} curl -s -o /dev/null "http://$ALB_DNS/cpu?seconds=3"
+      seq 1 200 | xargs -P 25 -I{} curl -s -o "$DEVNULL" "http://$ALB_DNS/cpu?seconds=3"
       aws ecs describe-services --cluster recs-cluster --services recs-svc \
         --query 'services[0].[desiredCount,runningCount]' --output text
     done ;;

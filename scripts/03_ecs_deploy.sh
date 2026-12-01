@@ -5,7 +5,7 @@ set -euo pipefail
 TAG="${IMAGE_TAG:-v1}"
 sed -e "s/__ACCOUNT_ID__/$ACCOUNT_ID/g" -e "s/__REGION__/$REGION/g" -e "s/__TAG__/$TAG/g" \
   "$ROOT_DIR/infra/taskdef.template.json" > "$ROOT_DIR/infra/taskdef.json"
-aws ecs register-task-definition --cli-input-json "file://$ROOT_DIR/infra/taskdef.json" \
+aws ecs register-task-definition --cli-input-json "file://$(winpath "$ROOT_DIR/infra/taskdef.json")" \
   --query 'taskDefinition.taskDefinitionArn' --output text
 aws ecs create-cluster --cluster-name recs-cluster >/dev/null
 aws ecs create-service --cluster recs-cluster --service-name recs-svc \

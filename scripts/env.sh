@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # Shared settings + tiny state store. Source this from every script.
+export MSYS_NO_PATHCONV=1
 export AWS_PAGER=""
-export REGION="${REGION:-ap-south-1}"
+export REGION="${REGION:-ap-southeast-2}"
 export AWS_DEFAULT_REGION="$REGION"
+DEVNULL="/dev/null"; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) DEVNULL="NUL";; esac; export DEVNULL
+aws() { command aws "$@" | tr -d '\r'; }
+winpath() { cygpath -m "$1" 2>/dev/null || printf '%s' "$1"; }
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPTS_DIR")"
 STATE_FILE="$SCRIPTS_DIR/.state"

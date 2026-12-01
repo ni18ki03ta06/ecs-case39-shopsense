@@ -89,3 +89,48 @@ git init -b main
 git add .
 git commit -m "Initial commit: ShopSense app, infra templates, scripts, and checklist"
 ```
+Key output:
+- Committed 22 files (`1c2df75`), added `origin` (`https://github.com/ni18ki03ta06/ecs-case39-shopsense.git`), and pushed `main`.
+
+---
+
+## Phase A - Healthy Deployment (`ap-southeast-2`, SCP-allowed region)
+
+### 1. Build and push Docker image to ECR (`01_build_push.sh v1`)
+```bash
+./scripts/01_build_push.sh v1
+```
+Key output:
+- `Login Succeeded`
+- Built `recs-api:v1` (`--platform linux/amd64`)
+- `v1: digest: sha256:6039cdcdc28c24ce78b8221998aa4afa83e86bbbed58c3e8621919ac6fc225dc size: 856`
+- `Pushed 630584541306.dkr.ecr.ap-southeast-2.amazonaws.com/recs-api:v1`
+
+### 2. Create CloudWatch Log Group, IAM role, Security Groups, Target Group, ALB (`02_network_alb.sh`)
+```bash
+./scripts/02_network_alb.sh
+```
+Key output:
+- `ALB ready: http://recs-alb-2142972922.ap-southeast-2.elb.amazonaws.com`
+
+### 3. Register task definition, create ECS cluster & service (`03_ecs_deploy.sh`)
+```bash
+./scripts/03_ecs_deploy.sh
+```
+Key output:
+- Initial attempt failed on `CreateService` because `AWSServiceRoleForECS` was still propagating (`07:52:57Z`); re-ran `./scripts/03_ecs_deploy.sh`.
+- Registered `arn:aws:ecs:ap-southeast-2:630584541306:task-definition/recs-api:2`
+- Created `recs-cluster` and `recs-svc` (desired 2, Fargate, `awsvpc`).
+- Both targets healthy: `172.31.7.252` (`ap-southeast-2a`), `172.31.40.116` (`ap-southeast-2b`).
+
+### 4. Collect healthy baseline evidence & verify ALB endpoints (`06_evidence.sh healthy`)
+```bash
+./scripts/06_evidence.sh healthy
+curl.exe -s -i "http://recs-alb-2142972922.ap-southeast-2.elb.amazonaws.com/health"
+curl.exe -s "http://recs-alb-2142972922.ap-southeast-2.elb.amazonaws.com/api/info"
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-133221-healthy.txt`
+- `GET / -> HTTP 200`, `GET /health -> HTTP 200` (`{"status":"ok","uptime_seconds":349}`, `X-Served-By: 5756afeaa861`)
+- `GET /api/info` -> `running_on: "AWS ECS Fargate"`, `availability_zone: "ap-southeast-2b"`, `task_id: "4a0b1c7bc941"`
+- CloudWatch: `HealthyHostCount=2.0`, `UnHealthyHostCount=0.0`, `TargetResponseTime=0.00142s`

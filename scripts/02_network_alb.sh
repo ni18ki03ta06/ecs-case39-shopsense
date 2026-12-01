@@ -11,7 +11,7 @@ if ! aws iam get-role --role-name ecsTaskExecutionRole >/dev/null 2>&1; then
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ecs-tasks.amazonaws.com"},"Action":"sts:AssumeRole"}]}
 JSON
   aws iam create-role --role-name ecsTaskExecutionRole \
-    --assume-role-policy-document "file://$SCRIPTS_DIR/trust.json" >/dev/null
+    --assume-role-policy-document "file://$(winpath "$SCRIPTS_DIR/trust.json")" >/dev/null
   aws iam attach-role-policy --role-name ecsTaskExecutionRole \
     --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
   rm -f "$SCRIPTS_DIR/trust.json"; sleep 10

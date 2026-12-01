@@ -1,0 +1,103 @@
+### healthy  (2026-12-01T08:02:21Z)
+
+## ECS service events (latest 6)
+[
+    2,
+    2,
+    [
+        "(service recs-svc) has reached a steady state.",
+        "(service recs-svc) (deployment ecs-svc/4661804613715116682) deployment completed.",
+        "(service recs-svc) registered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)",
+        "(service recs-svc) has started 1 tasks: (task 4a0b1c7bc9414ed9901ee18f21da66f4).",
+        "(service recs-svc) has started 1 tasks: (task 5756afeaa8614149be580a3391c30bd8)."
+    ]
+]
+
+## Target health
+{
+    "TargetHealthDescriptions": [
+        {
+            "Target": {
+                "Id": "172.31.7.252",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2a"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.40.116",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2b"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        }
+    ]
+}
+
+## Target group health-check settings
+/health	traffic-port	15	5
+
+## Stopped tasks (latest)
+
+## Recent container logs (last 5 min)
+172.31.35.232 - - [01/Dec/2026:08:01:51 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:01:57 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:01:57 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:00 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:06 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:12 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:12 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:15 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:21 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:27 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:27 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:30 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:36 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:42 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:42 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:45 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:02:51 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:57 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:02:57 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:03:00 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:03:06 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:03:12 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:03:12 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:03:15 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:03:21 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+
+## CloudWatch ALB metrics (last 3 datapoints)
+-- HealthyHostCount Average
+2026-12-01T08:00:00Z	2.0
+2026-12-01T08:01:00Z	2.0
+2026-12-01T08:02:00Z	2.0
+-- UnHealthyHostCount Average
+2026-12-01T08:00:00Z	0.0
+2026-12-01T08:01:00Z	0.0
+2026-12-01T08:02:00Z	0.0
+-- HTTPCode_Target_5XX_Count Sum
+-- TargetResponseTime Average
+2026-12-01T07:58:00Z	0.002839
+2026-12-01T08:01:00Z	0.0014203333333333333
+-- HTTPCode_ELB_5XX_Count Sum
+
+## HTTP check through ALB
+GET / -> HTTP 200
+GET /health -> HTTP 200
