@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+scripts/.state
+trust.json
+infra/taskdef.json

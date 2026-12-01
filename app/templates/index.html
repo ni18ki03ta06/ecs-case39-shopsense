@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSense | Smart Product Recommendations</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo">🛍️</span> ShopSense</div>
+    <h1>Smart picks, <span class="grad">just for you</span></h1>
+    <p class="sub">A product recommendation microservice running on AWS ECS Fargate behind an Application Load Balancer.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search products or tags (music, travel, gaming)..." autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="status" id="status">
+    <div class="stat"><span class="k">Served by task</span><span class="v mono" id="s-task">…</span></div>
+    <div class="stat"><span class="k">Availability zone</span><span class="v" id="s-az">…</span></div>
+    <div class="stat"><span class="k">Running on</span><span class="v" id="s-run">…</span></div>
+    <div class="stat"><span class="k">Uptime</span><span class="v" id="s-up">…</span></div>
+    <div class="stat"><span class="k">Environment</span><span class="v">{{ env }}</span></div>
+    <div class="stat health"><span class="dot"></span><span class="v">Healthy</span></div>
+  </section>
+
+  <section class="lb">
+    <div>
+      <h2>Load balancer demo</h2>
+      <p>Sends 20 requests through the ALB and shows which Fargate task answered each one.</p>
+    </div>
+    <button id="lb-btn" class="btn">Run test</button>
+    <div id="lb-result" class="lb-result"></div>
+  </section>
+
+  <section>
+    <div class="row-head"><h2 id="grid-title">All products</h2><span id="count" class="muted"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="rec-section" class="rec hidden">
+    <div class="row-head"><h2>Recommended because you liked <span id="rec-base" class="grad"></span></h2></div>
+    <div class="grid" id="rec-grid"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">ShopSense v1 · Flask + Gunicorn · Docker · Amazon ECS Fargate · ALB · CloudWatch</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
