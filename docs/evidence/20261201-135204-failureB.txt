@@ -1,0 +1,148 @@
+### failureB  (2026-12-01T08:22:04Z)
+
+## ECS service events (latest 6)
+[
+    2,
+    2,
+    [
+        "(service recs-svc) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)",
+        "(service recs-svc, taskSet ecs-svc/4661804613715116682) has begun draining connections on 1 tasks.",
+        "(service recs-svc) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)",
+        "(service recs-svc) has stopped 1 running tasks: (task f46ba362dcc449f9953af4a1212289e6).",
+        "(service recs-svc) (task f46ba362dcc449f9953af4a1212289e6) (port 5000) is unhealthy in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1) due to (reason Request timed out).",
+        "(service recs-svc) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)"
+    ]
+]
+
+## Target health
+{
+    "TargetHealthDescriptions": [
+        {
+            "Target": {
+                "Id": "172.31.5.46",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2a"
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "unhealthy",
+                "Reason": "Target.Timeout",
+                "Description": "Request timed out"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.0.100",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2a"
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "draining",
+                "Reason": "Target.DeregistrationInProgress",
+                "Description": "Target deregistration is in progress"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.37.249",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2b"
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "draining",
+                "Reason": "Target.DeregistrationInProgress",
+                "Description": "Target deregistration is in progress"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.37.194",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2b"
+            },
+            "HealthCheckPort": "8080",
+            "TargetHealth": {
+                "State": "unhealthy",
+                "Reason": "Target.Timeout",
+                "Description": "Request timed out"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        }
+    ]
+}
+
+## Target group health-check settings
+/health	8080	15	5
+
+## Stopped tasks (latest)
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+
+## Recent container logs (last 5 min)
+172.31.0.136 - - [01/Dec/2026:08:19:19 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:19:31 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:19:31 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:19:34 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:19:34 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:19:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:19:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+[2026-12-01 08:20:04 +0000] [1] [INFO] Handling signal: term
+[2026-12-01 08:20:05 +0000] [7] [INFO] Worker exiting (pid: 7)
+[2026-12-01 08:20:05 +0000] [8] [INFO] Worker exiting (pid: 8)
+[2026-12-01 08:20:05 +0000] [1] [INFO] Shutting down: Master
+[2026-12-01 08:20:09 +0000] [1] [INFO] Handling signal: term
+[2026-12-01 08:20:09 +0000] [7] [INFO] Worker exiting (pid: 7)
+[2026-12-01 08:20:09 +0000] [6] [INFO] Worker exiting (pid: 6)
+[2026-12-01 08:20:10 +0000] [1] [INFO] Shutting down: Master
+[2026-12-01 08:21:03 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-01 08:21:03 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2026-12-01 08:21:03 +0000] [1] [INFO] Using worker: gthread
+[2026-12-01 08:21:03 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-01 08:21:03 +0000] [8] [INFO] Booting worker with pid: 8
+[2026-12-01 08:21:06 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-01 08:21:06 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2026-12-01 08:21:06 +0000] [1] [INFO] Using worker: gthread
+[2026-12-01 08:21:06 +0000] [7] [INFO] Booting worker with pid: 7
+[2026-12-01 08:21:06 +0000] [8] [INFO] Booting worker with pid: 8
+
+## CloudWatch ALB metrics (last 3 datapoints)
+-- HealthyHostCount Average
+2026-12-01T08:19:00Z	2.0
+2026-12-01T08:20:00Z	0.0
+2026-12-01T08:21:00Z	0.0
+-- UnHealthyHostCount Average
+2026-12-01T08:19:00Z	0.0
+2026-12-01T08:20:00Z	2.0
+2026-12-01T08:21:00Z	3.0
+-- HTTPCode_Target_5XX_Count Sum
+-- TargetResponseTime Average
+2026-12-01T08:08:00Z	0.002237666666666667
+2026-12-01T08:09:00Z	0.003686
+2026-12-01T08:17:00Z	0.002702
+-- HTTPCode_ELB_5XX_Count Sum
+
+## HTTP check through ALB
+GET / -> HTTP 200
+GET /health -> HTTP 200

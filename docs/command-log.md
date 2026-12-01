@@ -161,3 +161,25 @@ Key output:
 - `172.31.0.100` (`ap-southeast-2a`) and `172.31.37.249` (`ap-southeast-2b`) both `healthy`
 - `HealthyHostCount` recovered `0.0 -> 2.0`, `UnHealthyHostCount` `2.0 -> 0.0`
 - Container logs: `GET /health HTTP/1.1 200` from `ELB-HealthChecker/2.0`
+
+### Failure B: Wrong Health-Check Port (`8080`)
+```bash
+./scripts/04_break_fix.sh break B
+./scripts/06_evidence.sh failureB
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-135204-failureB.txt`
+- `describe-target-health`: `HealthCheckPort="8080"`, `unhealthy`, `Target.Timeout` (`Request timed out`)
+- `describe-services`: `is unhealthy ... due to (reason Request timed out)`
+- Container logs: zero `ELB-HealthChecker/2.0` hits after break; Gunicorn `Handling signal: term` on task stop
+- CloudWatch: `HealthyHostCount` `2.0 -> 0.0`, `UnHealthyHostCount` `0.0 -> 3.0`
+
+```bash
+./scripts/04_break_fix.sh fix B
+./scripts/06_evidence.sh fixedB
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-135745-fixedB.txt`
+- `172.31.5.46` (`ap-southeast-2a`) and `172.31.37.194` (`ap-southeast-2b`) both `healthy` (`HealthCheckPort="5000"`)
+- `HealthyHostCount=2.0`, `UnHealthyHostCount=0.0`
+- Container logs: `GET /health HTTP/1.1 200` from `ELB-HealthChecker/2.0`
