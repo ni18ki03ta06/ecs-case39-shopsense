@@ -183,3 +183,26 @@ Key output:
 - `172.31.5.46` (`ap-southeast-2a`) and `172.31.37.194` (`ap-southeast-2b`) both `healthy` (`HealthCheckPort="5000"`)
 - `HealthyHostCount=2.0`, `UnHealthyHostCount=0.0`
 - Container logs: `GET /health HTTP/1.1 200` from `ELB-HealthChecker/2.0`
+
+### Failure C: Security Group Blocks ALB (`recs-task-sg`)
+```bash
+./scripts/04_break_fix.sh break C
+./scripts/06_evidence.sh failureC
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-140339-failureC.txt`
+- `describe-target-health`: `HealthCheckPort="5000"`, `unhealthy`, `Target.Timeout` (`Request timed out`)
+- `describe-target-groups`: `/health traffic-port 15 5` (valid target group config, proving network block)
+- Container logs: Gunicorn listening on `0.0.0.0:5000`, zero `ELB-HealthChecker/2.0` requests after `08:31:52Z`
+- CloudWatch: `HealthyHostCount` `2.0 -> 0.0`, `UnHealthyHostCount` `0.0 -> 2.0`
+- `GET / -> HTTP 000` (client traffic also blocked at task SG)
+
+```bash
+./scripts/04_break_fix.sh fix C
+./scripts/06_evidence.sh fixedC
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-141125-fixedC.txt`
+- `172.31.6.128` (`ap-southeast-2a`) and `172.31.38.188` (`ap-southeast-2b`) both `healthy`
+- `HealthyHostCount` recovered `1.0 -> 2.0`, `UnHealthyHostCount` `2.0 -> 0.0`
+- `GET / -> HTTP 200`, `GET /health -> HTTP 200`
