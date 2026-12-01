@@ -131,34 +131,7 @@ curl.exe -s "http://recs-alb-2142972922.ap-southeast-2.elb.amazonaws.com/api/inf
 ```
 Key output:
 - Evidence saved: `docs/evidence/20261201-133221-healthy.txt`
-- `GET / -> HTTP 200`, `GET /health -> HTTP 200`
-
----
-
-## Phase C - Autoscaling
-
-### 1. Register scalable target & target-tracking policy (`05_autoscale.sh setup`)
-```bash
-./scripts/05_autoscale.sh setup
-```
-Key output:
-- `ScalableTargetARN`: `arn:aws:application-autoscaling:ap-southeast-2:630584541306:scalable-target/0ec538db1afc50044b51a83eb52621547e87` (`min=2`, `max=4`)
-- `PolicyARN`: `.../policyName/cpu50` (Target `50%` `ECSServiceAverageCPUUtilization`, `ScaleOutCooldown=60`, `ScaleInCooldown=120`)
-- CloudWatch alarms created: `TargetTracking-service/recs-cluster/recs-svc-AlarmHigh-60c597f1-e4f6-4d11-ace7-87aef52dfb16` and `AlarmLow-b38a23a3-e09f-4339-a338-b7136644259a`
-
-### 2. Generate CPU load & record scaling (`05_autoscale.sh load` + `06_evidence.sh autoscaled`)
-```bash
-./scripts/05_autoscale.sh load
-aws ecs describe-services --region ap-southeast-2 --cluster recs-cluster --services recs-svc --query "services[0].[desiredCount,runningCount]" --output text
-aws cloudwatch describe-alarms --region ap-southeast-2 --alarm-name-prefix "TargetTracking-service/recs-cluster/recs-svc" --query "MetricAlarms[].[AlarmName,StateValue,StateReason]" --output text
-aws application-autoscaling describe-scaling-activities --region ap-southeast-2 --service-namespace ecs --resource-id "service/recs-cluster/recs-svc" --query "ScalingActivities[0:5].[StartTime,StatusCode,Description]" --output text
-./scripts/06_evidence.sh autoscaled
-```
-Key output:
-- During the 6 load rounds (`09:29Z–09:34Z`): `desired=2, running=2` while 1-minute CloudWatch CPU datapoints accumulated (`85.79%`, `93.98%`, `88.38%`, `81.75%`, `91.90%` avg; `100%` max).
-- High alarm entered `ALARM` (`3 datapoints [88.38, 93.98, 85.79] > 50.0`), scaling activity `Setting desired count to 4` fired, and service reached `desiredCount=4, runningCount=4`.
-- Evidence saved: `docs/evidence/20261201-150848-autoscaled.txt`
-- All 4 targets healthy across `ap-southeast-2a` and `ap-southeast-2b`; `HealthyHostCount Average=4.0`, `TargetResponseTime Average=4.42s–4.71s` during load. (`{"status":"ok","uptime_seconds":349}`, `X-Served-By: 5756afeaa861`)
+- `GET / -> HTTP 200`, `GET /health -> HTTP 200` (`{"status":"ok","uptime_seconds":349}`, `X-Served-By: 5756afeaa861`)
 - `GET /api/info` -> `running_on: "AWS ECS Fargate"`, `availability_zone: "ap-southeast-2b"`, `task_id: "4a0b1c7bc941"`
 - CloudWatch: `HealthyHostCount=2.0`, `UnHealthyHostCount=0.0`, `TargetResponseTime=0.00142s`
 
@@ -260,3 +233,10 @@ Key output:
 - High alarm entered `ALARM` (`3 datapoints [88.38, 93.98, 85.79] > 50.0`), scaling activity `Setting desired count to 4` fired, and service reached `desiredCount=4, runningCount=4`.
 - Evidence saved: `docs/evidence/20261201-150848-autoscaled.txt`
 - All 4 targets healthy across `ap-southeast-2a` and `ap-southeast-2b`; `HealthyHostCount Average=4.0`, `TargetResponseTime Average=4.42s–4.71s` during load.
+
+---
+
+## Phase D - Documentation
+- Created `docs/report.md` (9 sections + architecture & troubleshooting Mermaid diagrams).
+- Updated `README.md` with local run, AWS deploy, failure-injection, autoscaling, and cleanup instructions.
+- Verified `docs/troubleshooting.md`, `docs/EVIDENCE_CHECKLIST.md`, and `docs/command-log.md` match observed outputs.
