@@ -134,3 +134,30 @@ Key output:
 - `GET / -> HTTP 200`, `GET /health -> HTTP 200` (`{"status":"ok","uptime_seconds":349}`, `X-Served-By: 5756afeaa861`)
 - `GET /api/info` -> `running_on: "AWS ECS Fargate"`, `availability_zone: "ap-southeast-2b"`, `task_id: "4a0b1c7bc941"`
 - CloudWatch: `HealthyHostCount=2.0`, `UnHealthyHostCount=0.0`, `TargetResponseTime=0.00142s`
+
+---
+
+## Phase B - Failure Injection, Diagnosis & Fix
+
+### Failure A: Wrong Health-Check Path (`/wrong`)
+```bash
+./scripts/04_break_fix.sh break A
+./scripts/06_evidence.sh failureA
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-133714-failureA.txt`
+- `describe-target-health`: `unhealthy` (`Target.ResponseCodeMismatch`, `[404]`)
+- `describe-tasks`: `ServiceSchedulerInitiated`, `Task failed ELB health checks`
+- Container logs: `GET /wrong HTTP/1.1 404` from `ELB-HealthChecker/2.0`
+- CloudWatch: `HealthyHostCount` `2.0 -> 0.0`, `UnHealthyHostCount` `0.0 -> 2.0`
+- `GET / -> HTTP 200` (demonstrates ALB fail-open when all targets are unhealthy)
+
+```bash
+./scripts/04_break_fix.sh fix A
+./scripts/06_evidence.sh fixedA
+```
+Key output:
+- Evidence saved: `docs/evidence/20261201-134616-fixedA.txt`
+- `172.31.0.100` (`ap-southeast-2a`) and `172.31.37.249` (`ap-southeast-2b`) both `healthy`
+- `HealthyHostCount` recovered `0.0 -> 2.0`, `UnHealthyHostCount` `2.0 -> 0.0`
+- Container logs: `GET /health HTTP/1.1 200` from `ELB-HealthChecker/2.0`

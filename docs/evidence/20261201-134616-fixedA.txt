@@ -1,0 +1,144 @@
+### fixedA  (2026-12-01T08:16:16Z)
+
+## ECS service events (latest 6)
+[
+    2,
+    2,
+    [
+        "(service recs-svc) has reached a steady state.",
+        "(service recs-svc, taskSet ecs-svc/4661804613715116682) has begun draining connections on 1 tasks.",
+        "(service recs-svc) deregistered 1 targets in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)",
+        "(service recs-svc) has stopped 1 running tasks: (task f809259d4901468db5bcd1c22c35b339).",
+        "(service recs-svc) (task f809259d4901468db5bcd1c22c35b339) (port 5000) is unhealthy in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1) due to (reason Health checks failed with these codes: [404]).",
+        "(service recs-svc, taskSet ecs-svc/4661804613715116682) has begun draining connections on 1 tasks."
+    ]
+]
+
+## Target health
+{
+    "TargetHealthDescriptions": [
+        {
+            "Target": {
+                "Id": "172.31.34.81",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2b"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "draining",
+                "Reason": "Target.DeregistrationInProgress",
+                "Description": "Target deregistration is in progress"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.4.84",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2a"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "draining",
+                "Reason": "Target.DeregistrationInProgress",
+                "Description": "Target deregistration is in progress"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.0.100",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2a"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        },
+        {
+            "Target": {
+                "Id": "172.31.37.249",
+                "Port": 5000,
+                "AvailabilityZone": "ap-southeast-2b"
+            },
+            "HealthCheckPort": "5000",
+            "TargetHealth": {
+                "State": "healthy"
+            },
+            "AdministrativeOverride": {
+                "State": "no_override",
+                "Reason": "AdministrativeOverride.NoOverride",
+                "Description": "No override is currently active on target"
+            }
+        }
+    ]
+}
+
+## Target group health-check settings
+/health	traffic-port	15	5
+
+## Stopped tasks (latest)
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+Task failed ELB health checks in (target-group arn:aws:elasticloadbalancing:ap-southeast-2:630584541306:targetgroup/recs-tg/0703ab6cd53de5f1)	ServiceSchedulerInitiated
+
+## Recent container logs (last 5 min)
+172.31.0.136 - - [01/Dec/2026:08:15:19 +0000] "GET /health HTTP/1.1" 200 36 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:15:31 +0000] "GET /health HTTP/1.1" 200 36 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:15:31 +0000] "GET /health HTTP/1.1" 200 36 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:15:34 +0000] "GET /health HTTP/1.1" 200 36 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:15:34 +0000] "GET /health HTTP/1.1" 200 36 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:15:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:15:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:15:49 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:15:49 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:01 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:01 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:04 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:04 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:16 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:16 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:19 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:19 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:31 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:31 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:34 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:34 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:46 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.35.232 - - [01/Dec/2026:08:16:49 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+172.31.0.136 - - [01/Dec/2026:08:16:49 +0000] "GET /health HTTP/1.1" 200 37 "-" "ELB-HealthChecker/2.0"
+
+## CloudWatch ALB metrics (last 3 datapoints)
+-- HealthyHostCount Average
+2026-12-01T08:13:00Z	0.0
+2026-12-01T08:14:00Z	2.0
+2026-12-01T08:15:00Z	2.0
+-- UnHealthyHostCount Average
+2026-12-01T08:13:00Z	2.0
+2026-12-01T08:14:00Z	0.0
+2026-12-01T08:15:00Z	0.0
+-- HTTPCode_Target_5XX_Count Sum
+-- TargetResponseTime Average
+2026-12-01T08:03:00Z	0.0042445
+2026-12-01T08:08:00Z	0.002237666666666667
+2026-12-01T08:09:00Z	0.003686
+-- HTTPCode_ELB_5XX_Count Sum
+
+## HTTP check through ALB
+GET / -> HTTP 200
+GET /health -> HTTP 200
