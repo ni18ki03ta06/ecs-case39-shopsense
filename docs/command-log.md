@@ -240,3 +240,36 @@ Key output:
 - Created `docs/report.md` (9 sections + architecture & troubleshooting Mermaid diagrams).
 - Updated `README.md` with local run, AWS deploy, failure-injection, autoscaling, and cleanup instructions.
 - Verified `docs/troubleshooting.md`, `docs/EVIDENCE_CHECKLIST.md`, and `docs/command-log.md` match observed outputs.
+
+---
+
+## Phase E - Cleanup & Verification
+
+### 1. Run teardown script (`99_cleanup.sh`)
+```bash
+./scripts/99_cleanup.sh
+```
+Key output:
+- Deregistered scalable target, scaled `recs-svc` to 0 and deleted service & `recs-cluster`
+- Deleted `recs-alb` and `recs-tg`
+- Deleted security groups `sg-091ff2a22c63cd695` (`recs-task-sg`) and `sg-0f498cdacc4844942` (`recs-alb-sg`) (`"Return": true`)
+- Deleted ECR repository `recs-api` and CloudWatch log group `/ecs/recs-api`; removed `scripts/.state`
+
+### 2. Verify zero project resources remain
+```powershell
+aws elbv2 describe-load-balancers --region ap-southeast-2 --query "LoadBalancers[?LoadBalancerName=='recs-alb'].LoadBalancerName" --output json
+aws elbv2 describe-target-groups --region ap-southeast-2 --query "TargetGroups[?TargetGroupName=='recs-tg'].TargetGroupName" --output json
+aws ecs list-clusters --region ap-southeast-2 --output json
+aws ecr describe-repositories --region ap-southeast-2 --query "repositories[?repositoryName=='recs-api'].repositoryName" --output json
+aws logs describe-log-groups --region ap-southeast-2 --log-group-name-prefix /ecs/recs-api --output json
+aws ec2 describe-security-groups --region ap-southeast-2 --filters Name=group-name,Values=recs-alb-sg,recs-task-sg --query "SecurityGroups[].GroupName" --output json
+aws application-autoscaling describe-scalable-targets --region ap-southeast-2 --service-namespace ecs --resource-ids service/recs-cluster/recs-svc --output json
+```
+Key output:
+- ALB: `[]`
+- Target Group: `[]`
+- ECS Clusters: `{"clusterArns": []}`
+- ECR Repositories: `[]`
+- CloudWatch Log Groups: `{"logGroups": []}`
+- Project Security Groups: `[]`
+- Scalable Targets: `{"ScalableTargets": []}`
